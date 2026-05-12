@@ -998,11 +998,14 @@ private:
       service_host_name = "BlackHoleCluster";
     } else if (info.getRouteName() == "allow_any") {
       service_host_name = "PassthroughCluster";
+    } else if (info.getRouteName() == "allow_any_dynamic_dns") {
+      service_host_name = "AllowAnyDynamicDNSCluster";
     } else {
       const auto cluster_info = info.upstreamClusterInfo();
       if (cluster_info) {
         const auto& cluster_name = cluster_info->name();
         if (cluster_name == "BlackHoleCluster" || cluster_name == "PassthroughCluster" ||
+            cluster_name == "AllowAnyDynamicDNSCluster" ||
             cluster_name == "InboundPassthroughCluster" ||
             cluster_name == "InboundPassthroughClusterIpv4" ||
             cluster_name == "InboundPassthroughClusterIpv6") {
